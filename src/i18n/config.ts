@@ -15,3 +15,8 @@ export function switchLocalePath(pathname: string, to: Locale): string {
   else parts.splice(1, 0, to);
   return parts.join("/") || `/${to}`;
 }
+
+/** Fill {placeholders} in a string. Safe on server and client. */
+export function fill(s: string, vars: Record<string, string | number>): string {
+  return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
+}

@@ -90,7 +90,7 @@ export function Wordmark({ lang, className }: { lang: Locale; className?: string
 export function SummitFooter({ lang, t, whatsapp }: { lang: Locale; t: Dict; whatsapp: { display: string; href: string } }) {
   const L = (p: string) => `/${lang}${p}`;
   return (
-    <footer className={s.footer} aria-labelledby="summit-title">
+    <footer className={s.footer} aria-labelledby="summit-title" data-altitude="8848|Summit|05:52">
       <div className={s.sky}>
       <div className={s.stars} aria-hidden="true" />
       <Mist />

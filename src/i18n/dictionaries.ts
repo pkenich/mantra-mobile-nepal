@@ -9,7 +9,4 @@ const dictionaries: Record<Locale, () => Promise<Dict>> = {
 
 export const getDictionary = (locale: Locale): Promise<Dict> => dictionaries[locale]();
 
-/** Fill {placeholders} in a string. */
-export function fill(s: string, vars: Record<string, string | number>): string {
-  return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
-}
+export { fill } from "./config";

@@ -97,8 +97,8 @@ export function PhoneArt({
   kind: PhoneKind;
   /** CSS background for the body, e.g. a linear-gradient for the finish. */
   finish: string;
-  /** Rendered width in px. */
-  width: number;
+  /** Rendered width: px number, or any CSS length such as "var(--hero-w)". */
+  width: number | string;
   /** Accessible name, e.g. "iPhone 17 Pro Max in Cosmic Orange". Omit for decorative use. */
   label?: string;
   /** In-plane rotation in degrees. */
@@ -108,7 +108,7 @@ export function PhoneArt({
 }) {
   const body = BODY[kind];
   const vars = {
-    "--w": `${width}px`,
+    "--w": typeof width === "number" ? `${width}px` : width,
     "--ratio": body.ratio,
     "--r": `${body.r}em`,
     "--finish": finish,
