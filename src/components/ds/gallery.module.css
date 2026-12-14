@@ -1,0 +1,126 @@
+/*
+ * Placeholder phone art. Everything inside is sized in em, and the root's font-size is
+ * width/100, so a phone of any width keeps its proportions. Replace with licensed renders.
+ */
+.phone {
+  position: relative;
+  font-size: calc(var(--w) / 100);
+  width: 100em;
+  height: calc(100em * var(--ratio));
+  border-radius: var(--r, 20em);
+  background: var(--finish);
+  box-shadow: var(--edge), var(--drop);
+  transform: rotateY(var(--tilt, 0deg)) rotateZ(var(--rot, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform var(--dur-3) var(--ease),
+    background var(--dur-3) var(--ease);
+  isolation: isolate;
+  flex: none;
+}
+
+/* Highlight on the body, and a brighter catch on the rim, both following the pointer. */
+.phone::after,
+.phone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.phone::after {
+  background: radial-gradient(70em circle at var(--lx, 28%) var(--ly, 12%), rgba(255, 236, 214, 0.22), transparent 60%);
+  mix-blend-mode: screen;
+  z-index: 2;
+}
+.phone::before {
+  padding: 1.1px;
+  background: radial-gradient(60em circle at var(--lx, 28%) var(--ly, 12%), rgba(255, 240, 225, 0.85), rgba(255, 255, 255, 0.08) 70%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  z-index: 3;
+}
+
+.part {
+  position: absolute;
+}
+.plateau {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 0.5em rgba(255, 255, 255, 0.06);
+}
+.lens {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #3a4352 0 8%, #10141c 26%, #07090d 62%);
+  box-shadow:
+    0 0 0 1.4em rgba(255, 255, 255, 0.07),
+    0 0 0 1.6em rgba(0, 0, 0, 0.35);
+}
+.visor {
+  background: #0b0e14;
+  box-shadow: inset 0 0 0 0.6em rgba(255, 255, 255, 0.05);
+}
+.screen {
+  background: linear-gradient(180deg, #0b0e1f 0%, #241f4a 55%, #6a4a72 85%, #b77f86 100%);
+  box-shadow: inset 0 0 0 0.6em rgba(0, 0, 0, 0.6);
+}
+.crease {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Plinth ---------- */
+.plinth {
+  position: relative;
+  background: linear-gradient(180deg, var(--plinth-top), var(--plinth-bottom));
+  border-top: 1px solid var(--line-plinth);
+  padding: 22px 20px 28px;
+}
+
+/* ---------- Swatch ---------- */
+.swatch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: var(--hit);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--muted);
+}
+.swatchRing {
+  display: grid;
+  place-items: center;
+  width: calc(var(--size) + 14px);
+  height: calc(var(--size) + 14px);
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transition: border-color var(--dur-1) var(--ease);
+}
+.swatchDot {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--finish);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.swatch:hover .swatchRing {
+  border-color: var(--muted-2);
+}
+.swatch[aria-pressed="true"] {
+  color: var(--glacier);
+}
+.swatch[aria-pressed="true"] .swatchRing {
+  border-color: var(--glacier);
+}
+.swatchName {
+  max-width: 84px;
+  font: 400 10px/1.35 var(--font-mono);
+  text-align: center;
+}

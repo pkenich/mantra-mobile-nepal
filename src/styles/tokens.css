@@ -1,0 +1,111 @@
+/*
+ * MantraMobileNepal design tokens: "Himalayan Night Gallery".
+ * Source of truth for colour, type, space and motion. Mirrored for JS in src/lib/tokens.ts.
+ * Rules: copper is for buttons and prices (and small kicker labels) only, never a flood.
+ * No pure black or white. Dawn gradient for big moments only.
+ */
+:root {
+  /* Colour: ground */
+  --ink: #07090d;
+  --ink-raised: #0a0d13;
+  --slate: #121722;
+  --slate-alt: #0e121a;
+  --plinth-top: #151a24;
+  --plinth-bottom: #0b0e14;
+
+  /* Colour: text (all pass 4.5:1 on --ink and --slate) */
+  --glacier: #f2f5f7;
+  --text-2: #c4cbd3;
+  --text-3: #b4bcc6;
+  --muted: #9aa3ae;
+  --muted-2: #7d8693;
+
+  /* Colour: lines */
+  --line: #2a313c;
+  --line-soft: #1e2530;
+  --line-plinth: #3a4250;
+  --ghost: #1c2230;
+
+  /* Colour: accents */
+  --copper: #c9885a;
+  --copper-hover: #e0a57b;
+  --copper-deep: #6b4a33;
+  --copper-line: #3a2c22;
+  --blush: #e9d6c6;
+
+  /* Colour: status (paired with words, never colour alone) */
+  --ok: #8fc5a3;
+  --warn: #e3c27a;
+  --error: #ec9a8f;
+
+  /* Dawn: big moments only */
+  --dawn: linear-gradient(180deg, #0b0e1f 0%, #131536 30%, #3a2a60 58%, #9a6080 80%, #e3a99a 100%);
+
+  /* Colour Mood: re-themed at runtime by <MoodProvider> */
+  --mood-bg: var(--ink);
+  --mood-glow: rgba(242, 245, 247, 0.09);
+  --mood-accent: var(--blush);
+
+  /* Type families (set by next/font in the root layout) */
+  --font-serif: var(--ff-instrument), "Times New Roman", serif;
+  --font-sans: var(--ff-hanken), system-ui, sans-serif;
+  --font-mono: var(--ff-jetbrains), ui-monospace, Menlo, monospace;
+  /* Latin font first: it carries no Devanagari, so Nepali glyphs fall through to Tiro / Mukta
+     while English words inside Nepali pages keep the Latin design. */
+  --font-deva-serif: var(--ff-instrument), var(--ff-tiro), serif;
+  --font-deva-sans: var(--ff-hanken), var(--ff-mukta), system-ui, sans-serif;
+  --font-deva-mono: var(--ff-jetbrains), var(--ff-mukta), ui-monospace, monospace;
+
+  /* Type scale: fluid between 390px and 1280px */
+  --fs-display: clamp(80px, 2.4rem + 11vw, 188px);
+  --fs-h1: clamp(52px, 2rem + 6.6vw, 120px);
+  --fs-h2: clamp(44px, 1.6rem + 4.6vw, 88px);
+  --fs-h3: clamp(30px, 1.4rem + 1.4vw, 44px);
+  --fs-plaque: clamp(16px, 0.9rem + 0.4vw, 20px);
+  --fs-body: 15px;
+  --fs-small: 13px;
+  --fs-label: 10px;
+  --fs-mono: 12px;
+  --lh-display: 0.84;
+  --lh-heading: 0.9;
+  --lh-body: 1.6;
+  --track-display: -0.04em;
+  --track-heading: -0.03em;
+  --track-label: 0.2em;
+
+  /* Space and grid */
+  --gutter: 20px;
+  --col-gap: 16px;
+  --cols: 4;
+  --section-y: 48px;
+  --max: 1440px;
+  --radius: 4px;
+  --hit: 44px;
+
+  /* Depth: edges and light, no heavy shadows */
+  --edge: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --drop: 0 40px 60px -30px rgba(0, 0, 0, 0.9);
+
+  /* Motion: slow, weighted */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 400ms;
+  --dur-2: 600ms;
+  --dur-3: 800ms;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --gutter: 40px;
+    --col-gap: 24px;
+    --cols: 12;
+    --section-y: 96px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 56px;
+    --section-y: 112px;
+  }
+}

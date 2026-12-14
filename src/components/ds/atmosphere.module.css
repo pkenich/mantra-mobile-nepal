@@ -1,0 +1,94 @@
+/* ---------- Dhaka band ---------- */
+.dhaka {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-top: 1px solid var(--copper-line);
+  border-bottom: 1px solid var(--copper-line);
+  background: var(--ink);
+}
+@media (min-width: 760px) {
+  .dhaka {
+    height: 14px;
+  }
+}
+
+/* ---------- Layers: all decorative, never catch the pointer ---------- */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grain {
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  width: 100%;
+  height: 100%;
+}
+
+.spotlight {
+  background: radial-gradient(ellipse 36% 78% at 50% 0%, rgba(242, 245, 247, 0.13), transparent 72%);
+}
+
+.glow {
+  background: radial-gradient(ellipse 40% 60% at var(--glow-x, 50%) var(--glow-y, 50%), var(--mood-glow), transparent 70%);
+  transition: background var(--dur-3) var(--ease);
+}
+
+.mist {
+  inset: auto -10% auto -10%;
+  top: var(--mist-top, 55%);
+  height: 180px;
+  background:
+    radial-gradient(ellipse 30% 50% at 30% 50%, rgba(242, 245, 247, 0.07), transparent 70%),
+    radial-gradient(ellipse 26% 40% at 72% 60%, rgba(242, 245, 247, 0.06), transparent 70%);
+  filter: blur(8px);
+  animation: mist 26s ease-in-out infinite alternate;
+}
+@keyframes mist {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
+.contours {
+  width: 100%;
+  height: 100%;
+  opacity: var(--contour-opacity, 0.55);
+}
+.contours path {
+  fill: none;
+  stroke: var(--ghost);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 3 9;
+  animation: contour 48s linear infinite;
+}
+.contours path:nth-child(2n) {
+  animation-duration: 64s;
+  animation-direction: reverse;
+}
+@keyframes contour {
+  to {
+    stroke-dashoffset: -600;
+  }
+}
+
+/* Cursor light: a soft copper pool that follows the pointer within its host. */
+.cursorLight {
+  background: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(201, 136, 90, 0.09), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist,
+  .contours path {
+    animation: none;
+  }
+  .cursorLight {
+    display: none;
+  }
+}
