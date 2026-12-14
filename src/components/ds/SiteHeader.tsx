@@ -5,12 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { switchLocalePath, type Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/en";
+import { useCartCount } from "@/lib/cart";
 import { Wordmark } from "./layout";
 import s from "./layout.module.css";
 
 type NavItem = { href: string; label: string };
 
-export function SiteHeader({ lang, t, cartCount = 0 }: { lang: Locale; t: Dict; cartCount?: number }) {
+export function SiteHeader({ lang, t }: { lang: Locale; t: Dict }) {
+  const cartCount = useCartCount();
   const pathname = usePathname() ?? `/${lang}`;
   const [scrolled, setScrolled] = useState(false);
   // The menu is open for the path it was opened on, so navigating closes it.

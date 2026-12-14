@@ -1,0 +1,48 @@
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  min-height: 72vh;
+  padding-block: 64px;
+  padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  overflow: clip;
+  isolation: isolate;
+}
+.wrap > :not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 1;
+}
+.code {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 24px;
+  font: 400 clamp(140px, 8rem + 16vw, 380px) / 0.8 var(--font-serif);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line);
+  pointer-events: none;
+}
+.title {
+  font-size: var(--fs-h1);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.title em {
+  display: block;
+}
+.line {
+  color: var(--text-3);
+  max-width: 40ch;
+}
+.home {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding-block: 12px;
+  color: var(--glacier);
+  text-decoration: none;
+  border-bottom: 1px solid var(--copper);
+}
+.home:hover {
+  color: var(--copper-hover);
+}
