@@ -8,7 +8,7 @@ import { fill } from "@/i18n/config";
 import type { Dict } from "@/i18n/en";
 import type { Product } from "@/lib/catalogue";
 import { formatNPR } from "@/lib/format";
-import { PhoneArt } from "@/components/ds/gallery";
+import { Phone } from "@/components/ds/Phone";
 import { Kicker, Select } from "@/components/ds/primitives";
 import s from "./compare.module.css";
 
@@ -75,7 +75,7 @@ export function CompareView({ lang, t, products }: { lang: Locale; t: Dict; prod
         </Select>
       </label>
       <Link href={`/${lang}/phones/${p.slug}`} className={s.object} aria-label={p.name}>
-        <PhoneArt kind={p.kind} finish={p.finishes[0].body} width={p.dimensionsMm.w * pxPerMm * (p.kind === "fold" ? 1.9 : 1)} />
+        <Phone slug={p.slug} finishId={p.finishes[0].id} kind={p.kind} finish={p.finishes[0].body} width={p.dimensionsMm.w * pxPerMm * (p.kind === "fold" ? 1.9 : 1)} sizes="240px" />
       </Link>
       <span className={s.name}>{p.name}</span>
     </div>

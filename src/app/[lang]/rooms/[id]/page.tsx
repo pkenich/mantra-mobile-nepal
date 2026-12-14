@@ -6,7 +6,7 @@ import { hasLocale } from "@/i18n/config";
 import { fill, getDictionary } from "@/i18n/dictionaries";
 import { fromPrice, getRoom, phoneTransitionName, productsInRoom, rooms, type Product, type RoomId } from "@/lib/catalogue";
 import { Altitude, Kicker, Price } from "@/components/ds/primitives";
-import { PhoneArt } from "@/components/ds/gallery";
+import { Phone } from "@/components/ds/Phone";
 import { Contours, DhakaBand, Grain, Mist, Spotlight } from "@/components/ds/atmosphere";
 import { EdgeLit, ScrollTilt } from "@/components/ds/interactive";
 import s from "./room.module.css";
@@ -83,7 +83,7 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[id]
                   <ScrollTilt max={14}>
                     <EdgeLit>
                       <ViewTransition name={phoneTransitionName(p.slug)} share="morph" default="none">
-                        <PhoneArt kind={p.kind} finish={finish.body} width={`calc(var(--bay-w) * ${SCALE[p.kind]})`} />
+                        <Phone slug={p.slug} finishId={finish.id} kind={p.kind} finish={finish.body} width={`calc(var(--bay-w) * ${SCALE[p.kind]})`} sizes="(max-width: 760px) 50vw, 300px" preload={i === 0} />
                       </ViewTransition>
                     </EdgeLit>
                   </ScrollTilt>

@@ -9,7 +9,8 @@ import type { Dict } from "@/i18n/en";
 import { phoneTransitionName, stockFor, storageLabel, type Product } from "@/lib/catalogue";
 import { cart } from "@/lib/cart";
 import { formatNPR, splitVat } from "@/lib/format";
-import { PhoneArt, Swatch } from "@/components/ds/gallery";
+import { Swatch } from "@/components/ds/gallery";
+import { Phone, phonePhoto } from "@/components/ds/Phone";
 import { Button, ButtonLink, Kicker, Tag } from "@/components/ds/primitives";
 import { useMood, useReducedMotion } from "@/components/ds/interactive";
 import s from "./product.module.css";
@@ -21,7 +22,8 @@ const FRONT_RADIUS: Record<Product["kind"], number> = {
 
 /* ---------- 360 view: drag, arrow keys, or Front/Back ---------- */
 
-function Viewer({ product, finishBody, t }: { product: Product; finishBody: string; t: Dict }) {
+function Viewer({ product, finishId, finishBody, t }: { product: Product; finishId: string; finishBody: string; t: Dict }) {
+  const frontPhoto = phonePhoto(product.slug, finishId, "front");
   const reduced = useReducedMotion();
   const [angle, setAngle] = useState(-22);
   const [dragging, setDragging] = useState(false);
@@ -80,12 +82,18 @@ function Viewer({ product, finishBody, t }: { product: Product; finishBody: stri
         <ViewTransition name={phoneTransitionName(product.slug)} share="morph" default="none">
           <div className={s.rotor}>
             <div className={s.faceBack}>
-              <PhoneArt kind={product.kind} finish={finishBody} width="var(--stage-w)" />
+              <Phone slug={product.slug} finishId={finishId} kind={product.kind} finish={finishBody} width="var(--stage-w)" preload sizes="(max-width: 760px) 60vw, 460px" label={product.name} />
             </div>
-            <div className={s.faceFront} style={{ "--fr": FRONT_RADIUS[product.kind], "--finish": finishBody } as CSSProperties}>
-              <span className={s.screen} />
-              <span className={s.island} />
-            </div>
+            {frontPhoto ? (
+              <div className={s.faceFrontPhoto}>
+                <Phone slug={product.slug} finishId={finishId} side="front" kind={product.kind} finish={finishBody} width="var(--stage-w)" sizes="(max-width: 760px) 60vw, 460px" />
+              </div>
+            ) : (
+              <div className={s.faceFront} style={{ "--fr": FRONT_RADIUS[product.kind], "--finish": finishBody } as CSSProperties}>
+                <span className={s.screen} />
+                <span className={s.island} />
+              </div>
+            )}
           </div>
         </ViewTransition>
         <span className={s.stageFloor} aria-hidden="true" />
@@ -119,9 +127,21 @@ export function ProductStage({ lang, product: p, t, whatsappHref }: { lang: Loca
   const buyRef = useRef<HTMLDivElement>(null);
   const groupId = useId();
 
+  // Starts from the catalogue so the page renders at once, then takes live stock from the shop.
+  const [live, setLive] = useState<Record<string, number> | null>(null);
+  useEffect(() => {
+    const ctl = new AbortController();
+    fetch(`/api/stock/${p.slug}`, { signal: ctl.signal, cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => j?.stock && setLive(j.stock))
+      .catch(() => {});
+    return () => ctl.abort();
+  }, [p.slug]);
+  const stockOf = (fid: string, g: number) => (live ? (live[`${fid}:${g}`] ?? 0) : stockFor(p, fid, g));
+
   const finish = p.finishes.find((f) => f.id === finishId) ?? p.finishes[0];
   const option = p.storage.find((x) => x.gb === gb) ?? p.storage[0];
-  const stock = stockFor(p, finish.id, option.gb);
+  const stock = stockOf(finish.id, option.gb);
   const { vat } = splitVat(option.pricePaisa);
 
   // The page takes on the chosen finish's light, and lets it go on the way out.
@@ -160,7 +180,7 @@ export function ProductStage({ lang, product: p, t, whatsappHref }: { lang: Loca
 
   return (
     <div className={s.stage}>
-      <Viewer product={p} finishBody={finish.body} t={t} />
+      <Viewer product={p} finishId={finish.id} finishBody={finish.body} t={t} />
 
       <div className={s.panel}>
         <Kicker>{fill(t.product.room, { n: p.room === "apple" ? "I" : p.room === "samsung" ? "II" : p.room === "google" ? "III" : "IV", maker: p.brand })}</Kicker>
@@ -184,7 +204,7 @@ export function ProductStage({ lang, product: p, t, whatsappHref }: { lang: Loca
           <legend className={s.legend}>{t.product.storage}</legend>
           <div className={s.storage}>
             {p.storage.map((x) => {
-              const left = stockFor(p, finish.id, x.gb);
+              const left = stockOf(finish.id, x.gb);
               return (
                 <label key={x.gb} className={s.storageOpt} data-out={left <= 0}>
                   <input type="radio" name={`${groupId}-gb`} value={x.gb} checked={x.gb === option.gb} onChange={() => setGb(x.gb)} />

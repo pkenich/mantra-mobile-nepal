@@ -1,0 +1,98 @@
+/* Shared shell for shop pages: header, prose sections, forms. Mobile first. */
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: 40px var(--section-y);
+  padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  overflow: clip;
+  isolation: isolate;
+}
+.wrap > :not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 1;
+}
+.title {
+  font-size: var(--fs-h1);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+.title em {
+  display: block;
+}
+.line {
+  color: var(--text-3);
+  max-width: 48ch;
+  font-size: 17px;
+}
+.body {
+  color: var(--text-3);
+}
+.fine {
+  font: 400 10px/1.5 var(--font-mono);
+  color: var(--muted-2);
+}
+
+/* Numbered editorial sections */
+.sections {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.section {
+  display: grid;
+  gap: 10px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.sectionNum {
+  font: italic 400 22px/1 var(--font-serif);
+  color: var(--mood-accent);
+}
+.sectionH {
+  font-size: clamp(26px, 1.2rem + 1.4vw, 38px);
+  line-height: 1.05;
+}
+.sectionP {
+  color: var(--text-3);
+  max-width: 56ch;
+}
+@media (min-width: 760px) {
+  .sections {
+    margin-top: 64px;
+  }
+  .section {
+    grid-template-columns: 80px minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--col-gap);
+    align-items: baseline;
+    padding: 40px 0;
+  }
+}
+
+/* Forms */
+.form {
+  display: grid;
+  gap: 18px;
+  max-width: 520px;
+  margin-top: 24px;
+}
+.error {
+  padding: 14px 16px;
+  border: 1px solid var(--error);
+  border-radius: var(--radius);
+  color: var(--glacier);
+  background: rgba(220, 90, 80, 0.08);
+}
+.notice {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--copper);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  background: var(--slate);
+}

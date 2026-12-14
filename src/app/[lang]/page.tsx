@@ -45,13 +45,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const moodOptions: MoodOption[] = moodPicks.map(([fk, slug]) => {
     const p = bySlug(slug);
     const f = finishes[fk];
-    return { id: f.id, name: f.name, body: f.body, mood: f.mood, model: p.name, kind: p.kind, pricePaisa: fromPrice(p), href: `/${lang}/phones/${p.slug}` };
+    return { id: f.id, slug: p.slug, name: f.name, body: f.body, mood: f.mood, model: p.name, kind: p.kind, pricePaisa: fromPrice(p), href: `/${lang}/phones/${p.slug}` };
   });
 
   // True size: phones with a single body (folds are compared folded).
   const sizeModels: SizeModel[] = ["iphone-17-pro-max", "iphone-17-pro", "iphone-air", "iphone-17", "galaxy-s26-ultra", "galaxy-z-flip7", "pixel-10-pro"].map((slug) => {
     const p = bySlug(slug);
-    return { slug, name: p.name, kind: p.kind, body: p.finishes[0].body, h: p.dimensionsMm.h, w: p.dimensionsMm.w, note: p.dimensionsMm.note };
+    return { slug, finishId: p.finishes[0].id, name: p.name, kind: p.kind, body: p.finishes[0].body, h: p.dimensionsMm.h, w: p.dimensionsMm.w, note: p.dimensionsMm.note };
   });
 
   const jsonLd = {

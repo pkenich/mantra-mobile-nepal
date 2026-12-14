@@ -4,7 +4,8 @@ import { fontVariables } from "@/lib/fonts";
 import { hasLocale, htmlLang, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { MoodProvider } from "@/components/ds/interactive";
-import { SiteHeader } from "@/components/ds/SiteHeader";
+import { SiteHeader, SiteHeaderShell } from "@/components/ds/SiteHeader";
+import { Suspense } from "react";
 import { SummitFooter } from "@/components/ds/layout";
 import { siteUrl, whatsapp } from "@/lib/site";
 import "./globals.css";
@@ -46,7 +47,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {t.a11y.skipToContent}
         </a>
         <MoodProvider>
-          <SiteHeader lang={lang} t={t} />
+          <Suspense fallback={<SiteHeaderShell lang={lang} t={t} pathname={`/${lang}`} />}>
+            <SiteHeader lang={lang} t={t} />
+          </Suspense>
           <main id="main">{children}</main>
           <SummitFooter lang={lang} t={t} whatsapp={whatsapp} />
         </MoodProvider>

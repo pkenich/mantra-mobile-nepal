@@ -4,7 +4,8 @@ import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/en";
 import { fromPrice, getProduct, phoneTransitionName } from "@/lib/catalogue";
 import { ButtonLink, Plaque, Price, Altitude } from "@/components/ds/primitives";
-import { PhoneArt, Plinth } from "@/components/ds/gallery";
+import { Plinth } from "@/components/ds/gallery";
+import { Phone } from "@/components/ds/Phone";
 import { Grain, Mist, Spotlight } from "@/components/ds/atmosphere";
 import { CursorLight, EdgeLit, ScrollTilt } from "@/components/ds/interactive";
 import s from "./home.module.css";
@@ -26,7 +27,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dict }) {
           <ScrollTilt max={10}>
             <EdgeLit>
               <ViewTransition name={phoneTransitionName(p.slug)} share="morph" default="none">
-                <PhoneArt kind={p.kind} finish={finish.body} width="var(--hero-w)" />
+                <Phone slug={p.slug} finishId={finish.id} kind={p.kind} finish={finish.body} width="var(--hero-w)" preload sizes="(max-width: 760px) 55vw, 340px" />
               </ViewTransition>
             </EdgeLit>
           </ScrollTilt>

@@ -193,3 +193,4 @@
     grid-template-columns: 110px minmax(0, 1fr) auto;
   }
 }
+.giftHint { font-weight: 500; color: var(--glacier); }

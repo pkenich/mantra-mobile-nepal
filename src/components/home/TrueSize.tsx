@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { PhoneArt, type PhoneKind } from "@/components/ds/gallery";
+import { type PhoneKind } from "@/components/ds/gallery";
+import { Phone } from "@/components/ds/Phone";
 import { Altitude, Kicker, Select } from "@/components/ds/primitives";
 import { fill } from "@/i18n/config";
 import s from "./home.module.css";
 
-export type SizeModel = { slug: string; name: string; kind: PhoneKind; body: string; h: number; w: number; note?: string };
+export type SizeModel = { slug: string; finishId: string; name: string; kind: PhoneKind; body: string; h: number; w: number; note?: string };
 
 type Strings = {
   kicker: string;
@@ -132,7 +133,7 @@ export function TrueSize({ models, t }: { models: SizeModel[]; t: Strings }) {
 
       <div ref={stage} className={s.tsStage}>
         <div className={s.tsPhoneA} style={{ left: "8%" }}>
-          <PhoneArt kind={a.kind} finish={a.body} width={a.w * scale} label={`${a.name}, ${fmt(a.h)} mm`} />
+          <Phone slug={a.slug} finishId={a.finishId} kind={a.kind} finish={a.body} width={a.w * scale} label={`${a.name}, ${fmt(a.h)} mm`} sizes="240px" />
           <span className={s.tsCaption}>
             {a.name} · {fmt(a.h)} mm
           </span>

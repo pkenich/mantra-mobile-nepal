@@ -11,9 +11,15 @@ import s from "./layout.module.css";
 
 type NavItem = { href: string; label: string };
 
+/** The header, reading the current path (for the language switch and the current-page mark). */
 export function SiteHeader({ lang, t }: { lang: Locale; t: Dict }) {
-  const cartCount = useCartCount();
   const pathname = usePathname() ?? `/${lang}`;
+  return <SiteHeaderShell lang={lang} t={t} pathname={pathname} />;
+}
+
+/** Also the Suspense fallback on per-request pages, where the path is only known at runtime. */
+export function SiteHeaderShell({ lang, t, pathname }: { lang: Locale; t: Dict; pathname: string }) {
+  const cartCount = useCartCount();
   const [scrolled, setScrolled] = useState(false);
   // The menu is open for the path it was opened on, so navigating closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);

@@ -5,13 +5,16 @@ import { useState, type CSSProperties } from "react";
 import type { Mood } from "@/lib/tokens";
 import { formatNPR } from "@/lib/format";
 import { useMood, ScrollTilt, EdgeLit } from "@/components/ds/interactive";
-import { PhoneArt, Swatch, type PhoneKind } from "@/components/ds/gallery";
+import { Swatch, type PhoneKind } from "@/components/ds/gallery";
+import { Phone } from "@/components/ds/Phone";
 import { Glow } from "@/components/ds/atmosphere";
 import { Altitude, Kicker } from "@/components/ds/primitives";
 import s from "./home.module.css";
 
 export type MoodOption = {
   id: string;
+  /** Product shown in this finish. */
+  slug: string;
   name: string;
   body: string;
   mood: Mood;
@@ -45,7 +48,7 @@ export function ColourMood({
       <div className={s.moodObject}>
         <ScrollTilt max={8}>
           <EdgeLit>
-            <PhoneArt kind={current.kind} finish={current.body} width="var(--mood-w)" rotate={-4} className={s.moodPhone} label={`${current.model}, ${current.name}`} />
+            <Phone slug={current.slug} finishId={current.id} kind={current.kind} finish={current.body} width="var(--mood-w)" rotate={-4} className={s.moodPhone} label={`${current.model}, ${current.name}`} />
           </EdgeLit>
         </ScrollTilt>
         <div className={s.moodLedge} aria-hidden="true" />

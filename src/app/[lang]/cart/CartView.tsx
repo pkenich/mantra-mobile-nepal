@@ -1,25 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/en";
 import { storageLabel, type Product } from "@/lib/catalogue";
 import { cart, useCart } from "@/lib/cart";
 import { formatNPR, splitVat } from "@/lib/format";
-import { PhoneArt } from "@/components/ds/gallery";
-import { Button, ButtonLink, Kicker, Textarea } from "@/components/ds/primitives";
+import { Phone } from "@/components/ds/Phone";
+import { ButtonLink, Kicker } from "@/components/ds/primitives";
 import s from "./cart.module.css";
 
 const noop = () => () => {};
 /** False on the server and during hydration, so the bag is never shown empty by mistake. */
 const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
-export function CartView({ lang, t, products, whatsappHref }: { lang: Locale; t: Dict; products: Product[]; whatsappHref: string }) {
+export function CartView({ lang, t, products }: { lang: Locale; t: Dict; products: Product[] }) {
   const hydrated = useHydrated();
   const lines = useCart();
-  const [gift, setGift] = useState(false);
-  const giftId = useId();
 
   if (!hydrated) return <div className={s.placeholder} aria-hidden="true" />;
 
@@ -49,7 +47,7 @@ export function CartView({ lang, t, products, whatsappHref }: { lang: Locale; t:
         {priced.map(({ line, p, f, unit }) => (
           <li key={`${line.slug}:${line.finishId}:${line.gb}`} className={s.line}>
             <Link href={`/${lang}/phones/${p.slug}`} className={s.thumb} aria-hidden="true" tabIndex={-1}>
-              <PhoneArt kind={p.kind} finish={f.body} width={p.kind === "fold" ? 84 : 48} />
+              <Phone slug={p.slug} finishId={f.id} kind={p.kind} finish={f.body} width={p.kind === "fold" ? 84 : 48} sizes="96px" />
             </Link>
             <div className={s.info}>
               <Link href={`/${lang}/phones/${p.slug}`} className={s.name}>
@@ -90,24 +88,12 @@ export function CartView({ lang, t, products, whatsappHref }: { lang: Locale; t:
           <dd className={s.muted}>{t.cart.deliveryLine}</dd>
         </dl>
 
-        <div className={s.gift}>
-          <label className={s.giftToggle}>
-            <input type="checkbox" checked={gift} onChange={(e) => setGift(e.target.checked)} />
-            <span>{t.cart.gift}</span>
-          </label>
-          <p className={s.small}>{t.cart.giftLine}</p>
-          {gift ? <Textarea id={giftId} rows={3} maxLength={240} aria-label={t.cart.gift} /> : null}
-        </div>
-
-        <p className={s.small}>{t.cart.limitNote}</p>
-        <Button block aria-disabled="true" aria-describedby={`${giftId}-soon`}>
-          {t.cart.checkout}
-        </Button>
-        <p id={`${giftId}-soon`} className={s.small}>
-          {t.cart.checkoutSoon}
+        <p className={s.small}>
+          <strong className={s.giftHint}>{t.cart.gift}.</strong> {t.cart.giftLine}
         </p>
-        <ButtonLink block variant="outline" href={whatsappHref} prefetch={false}>
-          {t.cta.reserve}
+        <p className={s.small}>{t.cart.limitNote}</p>
+        <ButtonLink block href={`/${lang}/checkout`}>
+          {t.cart.checkout}
         </ButtonLink>
         <Kicker tone="faint">{t.price.vatNote}</Kicker>
       </aside>

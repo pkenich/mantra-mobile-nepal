@@ -10,8 +10,9 @@ Independent retailer. Not affiliated with or endorsed by Apple, Samsung or Googl
 |---|---|
 | Homepage direction (2a, plus remaining sections) | Approved |
 | Design system | **Done**: tokens, fonts, components, `/en/design-system` |
-| Pages (home, rooms, product, quiz, cart, checkout, tracking, returns, admin) | Next |
-| connectIPS payment | After pages |
+| Pages (home, rooms, product, compare, quiz, gift, cart, checkout, order, tracking, returns, warranty, admin) | **Done** |
+| connectIPS payment | **Built and tested against a mock gateway.** Verify against doc.connectips.com and NCHL UAT before go-live: see [docs/payments.md](docs/payments.md) |
+| Real phone photos | **Waiting for licensed images**: see "Phone photos" below |
 
 ## Run it
 
@@ -21,7 +22,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. You're redirected to `/en` or `/ne` (saved choice, then browser language). The design system is at `/en/design-system`.
+Open http://localhost:3000. Orders, stock and payments live in SQLite (`node:sqlite`, Node 22.5+) under `DATA_DIR` (default `.data/`), created and seeded from the catalogue on first request. Admin is at `/admin` (set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`). You're redirected to `/en` or `/ne` (saved choice, then browser language). The design system is at `/en/design-system`.
 
 ## Stack
 
@@ -73,6 +74,23 @@ Prices are stored as integer **paisa** and always include 13% VAT. `formatNPR(pa
 
 Dictionaries are in `src/i18n/en.ts` and `src/i18n/ne.ts`. The `Dict` type keeps their shapes in step. **The Nepali copy is a draft and needs review by a native speaker before launch.** Brand and model names stay in Latin script.
 
+## Phone photos
+
+Until licensed images are supplied, every phone is a drawn CSS stand-in. To show real photos:
+
+1. Get images you're allowed to use: the distributor's or brand's retailer press kit, or your own product shots. Don't copy pictures from manufacturer websites.
+2. Save transparent cutouts, at least 1200px tall, as `public/phones/<product-slug>/<finish-id>-back.webp` (and optionally `-front.webp`). Slugs and finish ids are in `src/lib/catalogue/data.ts` and listed on `/admin/products`. PNG, AVIF and JPG also work.
+3. Run `npm run images`. It reads each image's size into `src/lib/catalogue/images.json`.
+
+Every page then uses the photo, served through `next/image` at the right size, and falls back to the drawing for any finish without one.
+
+## Orders, payment and admin
+
+- `src/lib/orders.ts`: creating orders re-prices from the catalogue and holds stock atomically (30 minutes for connectIPS, 48 hours for "reserve now, pay later").
+- `src/lib/connectips/` and `src/lib/payments.ts`: signed requests, server-side validation, retries, expiry and daily reconciliation. Details in [docs/payments.md](docs/payments.md).
+- `/admin`: orders, payments (re-check, reconcile), stock, IMEI register (Luhn check, MDMS flag) and the read-only catalogue. Prices are edited in `src/lib/catalogue/data.ts`.
+- Hosting needs a persistent disk for `DATA_DIR` (a VPS, Render or Railway disk). Serverless hosts such as Vercel lose the file; they'd need the database ported to Postgres.
+
 ## Placeholders to replace before launch
 
-Phone art (CSS stand-ins → licensed renders, with lazy-loaded 3D and an image fallback), Camera Wall sample photos, prices, finish names and dimensions, warranty provider, WhatsApp number, delivery times and fees. Brand names appear as text only, with no logos.
+Phone photos (see above), a 3D model if wanted, Camera Wall sample photos, prices, finish names and dimensions, warranty provider, WhatsApp number, delivery times and fees. Brand names appear as text only, with no logos.

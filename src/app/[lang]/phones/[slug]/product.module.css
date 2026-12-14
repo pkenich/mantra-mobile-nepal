@@ -442,3 +442,12 @@
     grid-row: 1 / span 2;
   }
 }
+.faceFrontPhoto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}

@@ -50,3 +50,10 @@ export function formatNPT(date: Date): string {
     hour12: false,
   }).format(date);
 }
+
+/** "14 Dec, 19:40 NPT" */
+export function formatNPTDateTime(ms: number): string {
+  const d = new Date(ms);
+  const day = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", day: "numeric", month: "short" }).format(d);
+  return `${day}, ${formatNPT(d)} NPT`;
+}

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { allProducts } from "@/lib/catalogue";
-import { whatsapp } from "@/lib/site";
 import { CartView } from "./CartView";
 import s from "./cart.module.css";
 
@@ -23,7 +22,7 @@ export default async function CartPage({ params }: PageProps<"/[lang]/cart">) {
       <h1 id="cart-title" className={s.title}>
         {t.cart.title} <em>{t.cart.titleAccent}</em>
       </h1>
-      <CartView lang={lang} t={t} products={allProducts()} whatsappHref={whatsapp.href} />
+      <CartView lang={lang} t={t} products={allProducts()} />
     </section>
   );
 }

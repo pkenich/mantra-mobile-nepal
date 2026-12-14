@@ -124,3 +124,18 @@
   font: 400 10px/1.35 var(--font-mono);
   text-align: center;
 }
+
+/* ---------- Licensed photo in place of the drawn phone ---------- */
+.photo {
+  position: relative;
+  display: block;
+  width: var(--w);
+  flex: none;
+  transform: rotateY(var(--tilt, 0deg)) rotateZ(var(--rot, 0deg));
+  transition: transform var(--dur-3) var(--ease);
+  /* A soft floor shadow that follows the phone's own outline. */
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+}
+.photoImg {
+  object-fit: contain;
+}

@@ -5,7 +5,7 @@ import type { Dict } from "@/i18n/en";
 import { fill } from "@/i18n/dictionaries";
 import { fromPrice, phoneTransitionName, productsInRoom, rooms, type Product } from "@/lib/catalogue";
 import { formatNPR } from "@/lib/format";
-import { PhoneArt } from "@/components/ds/gallery";
+import { Phone } from "@/components/ds/Phone";
 import { Kicker, Price } from "@/components/ds/primitives";
 import { RoomsTrack } from "./RoomsTrack";
 import s from "./home.module.css";
@@ -26,7 +26,7 @@ function Exhibit({
   className?: string;
   transition?: boolean;
 }) {
-  const art = <PhoneArt kind={p.kind} finish={p.finishes[0].body} width={width} rotate={rotate} />;
+  const art = <Phone slug={p.slug} finishId={p.finishes[0].id} kind={p.kind} finish={p.finishes[0].body} width={width} rotate={rotate} sizes="200px" />;
   return (
     <Link href={`/${lang}/phones/${p.slug}`} className={`${s.exhibit} ${className ?? ""}`}>
       {transition ? (
